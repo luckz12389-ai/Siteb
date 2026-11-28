@@ -1,0 +1,21 @@
+name: Extrair zip
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair
+        run: |
+          unzip -o eb-railway.zip
+          rm eb-railway.zip
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extrai arquivos do zip"
+          git push
