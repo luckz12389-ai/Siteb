@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exército Brasileiro</title>
+<style>
+:root{--bg:#000;--p1:#0b0b0b;--card:#101010;--card2:#161616;--bd:#242424;--tx:#f0f0ee;--mu:#8d8d88;--ac:#4a9d3f;--gold:#d4b14a;--bad:#e5484d;--warn:#e6b800;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+#app{display:flex;min-height:100vh}
+#side{width:230px;flex:none;border-right:1px solid var(--bd);background:var(--p1);padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--bd)}.brand b{font-size:15px;line-height:1.2}
+#nav{display:flex;flex-direction:column;gap:4px;overflow:auto}
+.tab{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--mu);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;transition:.15s;position:relative}
+.tab:hover{background:var(--card2);color:var(--tx)}
+.tab.on{background:linear-gradient(90deg,rgba(74,157,63,.28),rgba(74,157,63,.06));color:#fff}
+.tab.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--ac)}
+.tab .dot{margin-left:auto;background:var(--warn);color:#000;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px}
+.sep{font-size:11px;letter-spacing:.1em;color:var(--mu);padding:10px 12px 2px;text-transform:uppercase}
+#body{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--bd);flex-wrap:wrap;background:rgba(0,0,0,.85);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+#top h1{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+main{width:100%;max-width:1040px;margin:0 auto;padding:20px;animation:fi .25s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card,.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.hv{transition:.15s}.card.hv:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.card h2,.card h3,.box h3{margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:14px}.grid>.card{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.sp{justify-content:space-between}
+.mu{color:var(--mu);font-size:13px}.err{color:var(--bad)}.ok{color:var(--ac)}.gold{color:var(--gold)}
+input,select,textarea{background:#000;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;max-width:100%;outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+label{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:var(--mu);font-size:13px}label>input,label>select,label>textarea{width:100%}
+.chk{flex-direction:row;align-items:center;margin:0;gap:7px}.chk input{width:auto;accent-color:var(--ac)}
+.btn{background:var(--card2);color:var(--tx);border:1px solid var(--bd);padding:9px 14px;border-radius:10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:.15s}
+.btn:hover{border-color:#444}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ac{background:var(--ac);border-color:var(--ac);color:#fff}.btn.ac:hover{filter:brightness(1.1)}
+.btn.red{background:#4a1416;border-color:#6d1f22}.btn.sm{padding:5px 10px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{flex:none;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--bd);color:var(--mu);padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}.chip img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.b-ok{background:rgba(74,157,63,.18);border-color:#2f6b27;color:#8fd986}.b-warn{background:rgba(230,184,0,.15);border-color:#7a6200;color:#f0cf4d}.b-bad{background:rgba(229,72,77,.15);border-color:#7a2427;color:#ff8a8e}
+.av{width:52px;height:52px;border-radius:50%;background:var(--card2);object-fit:cover;flex:none;border:2px solid var(--bd)}.av.lg{width:84px;height:84px;border-color:var(--ac)}
+.dimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--card2);margin-bottom:10px}
+.gimg{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.seg{display:flex;gap:3px;margin-top:8px}.seg i{flex:1;height:7px;border-radius:4px;background:var(--card2)}.seg i.f{background:var(--ac)}.seg i.c{background:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;color:var(--mu);font-size:12px}.stat b{display:block;font-size:24px;color:var(--tx);line-height:1.2}
+.stat.click{cursor:pointer}.stat.click:hover{border-color:var(--warn)}
+.hero{background:linear-gradient(135deg,#142210,#050805 60%);border:1px solid #1d3318;border-radius:18px;padding:20px;margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero h2{margin:0;font-size:22px}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--bd);flex-wrap:wrap}.li:first-of-type{border-top:0}
+.price{font-size:26px;font-weight:800;color:var(--ac);margin:6px 0}.price s{font-size:14px;color:var(--mu);font-weight:400;margin-left:6px}
+.code{font:700 26px ui-monospace,monospace;letter-spacing:3px;background:#000;border:1px dashed var(--ac);padding:16px;border-radius:12px;margin:14px 0;text-align:center;user-select:all;color:var(--ac)}
+.steps{display:flex;gap:8px;margin-bottom:16px}.steps div{flex:1;text-align:center;padding:8px;border-radius:10px;border:1px solid var(--bd);color:var(--mu);font-size:12px}.steps .on{border-color:var(--ac);color:#fff;background:rgba(74,157,63,.15)}.steps .done{color:var(--ac)}
+.lock{text-align:center;padding:40px 16px}.lock svg{opacity:.5}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;z-index:20;animation:fi .15s}.box{width:min(460px,100%);margin:0;max-height:90vh;overflow:auto}
+#t{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ac);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:92%;font-weight:600}
+#t.show{opacity:1;transform:translateX(-50%)}#t.bad{background:var(--bad)}
+.sk{height:78px;border-radius:14px;margin-bottom:12px;background:linear-gradient(90deg,#0f0f0f,#1a1a1a,#0f0f0f);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}
+.footer{color:var(--mu);font-size:12px;text-align:center;padding:24px}
+@media(max-width:860px){
+ #app{display:block}#side{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--bd);z-index:15}
+ .brand,.sep{display:none}#nav{flex-direction:row;width:100%;gap:2px}.tab{flex:none;flex-direction:column;gap:2px;padding:6px 10px;font-size:11px;min-width:62px;align-items:center;text-align:center}.tab.on::before{display:none}.tab .dot{position:absolute;top:2px;right:6px;margin:0}
+ main{padding:14px 14px 100px}#top{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
+</style>
+</head>
+<body>
+<div id="app"><aside id="side"></aside><div id="body"><header id="top"></header><main id="c"></main><div class="footer" id="ft"></div></div></div>
+<div id="m"></div><div id="t"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={verify:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6',user:'M12 12a4 4 0 100-8 4 4 0 000 8z M4 21c0-4 4-7 8-7s8 3 8 7',shop:'M3 4h2l2 11h10l2-8H6 M9 20h.01 M17 20h.01',flag:'M5 21V4 M5 4h12l-2 4 2 4H5',deliver:'M21 3L10 14 M21 3l-7 18-4-7-7-4z',hier:'M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4 M6 16v-4h12v4',cgex:'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7',cde:'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z',admin:'M12 8a4 4 0 100 8 4 4 0 000-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9L7 7 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1',lock:'M6 11V8a6 6 0 1112 0v3 M5 11h14v10H5z',medal:'M12 14a5 5 0 100-10 5 5 0 000 10z M8.5 13.5L7 21l5-3 5 3-1.5-7.5',bell:'M6 16v-5a6 6 0 1112 0v5l2 2H4z M10 21h4',out:'M9 4H5v16h4 M16 8l4 4-4 4 M20 12H9'};
+const ic=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(I[k]||'').split(' M').map((d,i)=>'<path d="'+(i?'M':'')+d+'"/>').join('')}</svg>`;
+async function api(p,m='GET',b){const r=await fetch('/api/'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'Erro '+r.status);e.status=r.status;throw e}return d}
+let tmo;function msg(t,bad){const e=$('#t');e.textContent=t;e.className='show'+(bad?' bad':'');clearTimeout(tmo);tmo=setTimeout(()=>e.className='',3200)}
+const modal=h=>$('#m').innerHTML='<div class="ov" onclick="if(event.target==this)mx()"><div class="box">'+h+'</div></div>',mx=()=>$('#m').innerHTML='';
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fd=t=>t?new Date(t).toLocaleDateString('pt-BR'):'—',fdt=t=>new Date(t).toLocaleString('pt-BR');
+const run=f=>async(...a)=>{try{await f(...a)}catch(e){msg(e.message,1)}};
+const ST={pendente:['Pendente','warn'],pago:['Pago','warn'],fila:['Aguardando aplicação','warn'],entregue:['Entregue','ok'],cancelado:['Cancelado','bad'],erro:['Erro','bad'],aprovada:['Aprovada','ok'],recusada:['Recusada','bad']};
+const bd=s=>{const [l,c]=ST[s]||[s,'warn'];return `<span class="tag b-${c}">${l}</span>`};
+const T={promo:'⬆ Promoção',rebaixa:'⬇ Rebaixamento',loja:'🛒 Compra',medal:'🏅 Condecoração',verif:'✔ Verificação',config:'⚙ Configuração'};
+const NAV=[['verify','Verificação','verify',0],['home','Início','home',1],['info','Informações','user',1],['shop','Loja','shop',1],['req','Solicitações','flag',1],['hier','Hierarquia','hier',1],['cgex','CGEX','cgex',1],['cde','CDE','cde',1],['deliver','Entrega','deliver',2],['admin','Admin','admin',2]];
+let S={site:null,tab:'verify',gid:null,sub:'cargos',focus:null,badge:{},lt:'',lq:''};
+const ok=()=>!!S.site.me,adm=()=>!!S.site.admin;
+const allowed=l=>l==0||(l==1&&(ok()||adm()))||(l==2&&adm());
+const gname=id=>S.site.groups.find(g=>g.id==id)?.name||id;
+
+async function boot(){S.site=await api('site');S.gid=S.gid||S.site.groups[0].id;document.documentElement.style.setProperty('--ac',S.site.accent);document.title=S.site.name;
+const p=new URLSearchParams(location.search);if(p.get('pedido'))history.replaceState(0,'','/');
+S.tab=p.get('pedido')&&ok()?'shop':(ok()||adm()?'home':'verify');chrome();render()}
+function chrome(){const s=S.site;
+$('#side').innerHTML=`<div class="brand"><img src="${esc(s.logo)}" alt="Logo"><b>${esc(s.name)}</b></div><nav id="nav">${NAV.filter(n=>allowed(n[3])).map(([k,l,i,lv],x,a)=>`${lv==2&&a[x-1][3]<2?'<div class="sep">Administração</div>':''}<button class="tab ${k==S.tab?'on':''}" onclick="go('${k}')">${ic(i)}<span>${k=='verify'&&ok()?'Conta':l}</span>${S.badge[k]?`<span class="dot">${S.badge[k]}</span>`:''}</button>`).join('')}</nav>`;
+const T2=NAV.find(n=>n[0]==S.tab);
+$('#top').innerHTML=`<h1>${ic(T2[2],22)} ${T2[0]=='verify'&&ok()?'Conta':T2[1]}</h1><div class="row">${(ok()||adm())&&['hier','cgex','req','admin','shop'].includes(S.tab)?`<select onchange="S.gid=this.value;render()">${s.groups.map(g=>`<option value="${g.id}" ${g.id==S.gid?'selected':''}>${esc(g.name)}</option>`).join('')}</select>`:''}${s.me?`<img class="av" style="width:34px;height:34px" src="${esc(s.me.avatar||'')}" alt=""><span class="mu">${esc(s.me.name)}</span>`:''}${s.admin?`<span class="tag b-ok">Admin</span><button class="btn sm" onclick="logout()">${ic('out',14)} Sair</button>`:'<span id="gl"></span>'}</div>`;
+$('#ft').textContent=s.name+' • Sistema de gestão';
+if(!s.admin&&s.google)initGoogle()}
+function initGoogle(n=0){if(!window.google?.accounts){if(n<30)setTimeout(()=>initGoogle(n+1),300);return}
+google.accounts.id.initialize({client_id:S.site.google,callback:run(async r=>{await api('auth/google','POST',{credential:r.credential});S.site=await api('site');S.tab='home';chrome();render();msg('Administrador conectado')})});
+google.accounts.id.renderButton($('#gl'),{theme:'filled_black',size:'medium',text:'signin_with'})}
+const logout=run(async()=>{await api('auth/logout','POST');S.site=await api('site');if(!ok())S.tab='verify';chrome();render()});
+const go=k=>{S.tab=k;chrome();render();scrollTo(0,0)};
+async function render(){const c=$('#c');if(!allowed(NAV.find(n=>n[0]==S.tab)[3])){S.tab='verify'}
+chrome();c.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+try{c.innerHTML=await V[S.tab]()}catch(e){if(e.status==403&&/Verifique/.test(e.message)){S.site=await api('site');S.tab='verify';chrome();c.innerHTML=await V.verify()}else c.innerHTML=`<div class="card err">${esc(e.message)}</div>`}
+c.style.animation='none';c.offsetWidth;c.style.animation='';if(S.focus){document.getElementById(S.focus)?.scrollIntoView();S.focus=null}}
+const chips=()=>`<div class="chips">${S.site.groups.map(g=>`<div class="chip ${g.id==S.gid?'on':''}" onclick="S.gid='${g.id}';render()">${g.image?`<img src="${esc(g.image)}" alt="">`:''}${esc(g.name)}</div>`).join('')}</div>`;
+const seg=(i,t)=>t?`<div class="seg">${Array.from({length:t},(_,k)=>`<i class="${k<i?'f':k==i?'c':''}"></i>`).join('')}</div>`:'';
+
+const V={
+async verify(){const st=await api('verify/state'),m=S.site.me;
+const steps=n=>`<div class="steps"><div class="${n>1?'done':'on'}">1 • ID</div><div class="${n>2?'done':n==2?'on':''}">2 • Código</div><div class="${n==3?'on':''}">3 • Pronto</div></div>`;
+if(st.ok&&m)return steps(3)+`<div class="hero">${m.avatar?`<img class="av lg" src="${esc(m.avatar)}" alt="">`:''}<div><h2>Conta verificada ✔</h2><div class="mu">${esc(m.name)} • ID ${m.id}</div></div></div><div class="row"><button class="btn ac" onclick="go('home')">Ir para o Início</button><button class="btn red" onclick="unlink()">Desvincular conta</button></div>`;
+if(st.id)return steps(2)+`<div class="card"><h3>Cole o código no seu perfil</h3><p class="mu">Conta: <b>${esc(st.name)}</b> (ID ${st.id}). Abra seu perfil no Roblox, cole o código abaixo na <b>descrição</b>, salve e clique em verificar. Depois pode apagar.</p><div class="code">${esc(st.code)}</div><div class="row"><button class="btn ac" onclick="check()">Verificar agora</button><button class="btn" onclick="navigator.clipboard?.writeText('${esc(st.code)}');msg('Código copiado')">Copiar código</button><button class="btn" onclick="unlink()">Trocar ID</button></div></div>`;
+return steps(1)+`<div class="hero"><img class="av lg" src="${esc(S.site.logo)}" alt=""><div><h2>${esc(S.site.name)}</h2><div class="mu">Verifique sua conta Roblox para liberar Início, Loja, Hierarquia e demais abas.</div></div></div><div class="card"><h3>${ic('lock')} Comece pela verificação</h3><p class="mu">Informe o ID do seu perfil Roblox: o número em roblox.com/users/<b>ID</b>/profile.</p><label>ID do Roblox<input id="vu" inputmode="numeric" placeholder="Ex.: 123456789" onkeydown="if(event.key=='Enter')start()"></label><button class="btn ac" onclick="start()">Gerar código</button></div>${S.site.secret?'':'<div class="card err">Servidor sem SESSION_SECRET: a verificação não vai funcionar.</div>'}`},
+
+async home(){const d=await api('home'),n=S.site.me;S.badge={};
+if(d.admin){S.badge.admin=d.admin.orders+d.admin.requests+d.admin.queue;chrome()}
+return `<div class="hero">${n?.avatar?`<img class="av lg" src="${esc(n.avatar)}" alt="">`:`<img class="av lg" src="${esc(S.site.logo)}" alt="">`}<div><h2>Bem-vindo${n?', '+esc(n.name):''}!</h2><div class="mu">${esc(S.site.name)} • painel de membros</div></div></div>
+<div class="stats"><div class="stat"><b>${d.stats.members}</b>Membros nos grupos</div><div class="stat"><b>${d.stats.divisions}</b>Divisões</div><div class="stat"><b>${d.stats.promos}</b>Promoções registradas</div><div class="stat"><b>${d.stats.medals}</b>Condecorações</div></div>
+${d.admin?`<div class="stats"><div class="stat click" onclick="S.sub='pedidos';go('admin')"><b class="gold">${d.admin.orders}</b>Pedidos em aberto</div><div class="stat click" onclick="S.sub='solic';go('admin')"><b class="gold">${d.admin.requests}</b>Solicitações pendentes</div><div class="stat click" onclick="S.sub='fila';go('admin')"><b class="gold">${d.admin.queue}</b>Fila de aplicação</div></div>`:''}
+<div class="card"><h3>${ic('bell')} Comunicados</h3>${d.notices.map(x=>`<div class="li" style="display:block"><b>${esc(x.title)}</b> <span class="mu">• ${fd(x.t)}</span><div class="mu" style="white-space:pre-wrap;color:var(--tx)">${esc(x.text)}</div></div>`).join('')||'<p class="mu">Nenhum comunicado.</p>'}</div>
+<div class="card"><h3>${ic('cgex')} Atividade recente</h3>${d.activity.map(l=>`<div class="li"><span>${T[l.type]||l.type} • <b>${esc(l.uname||'')}</b> ${l.from?`<span class="mu">${esc(l.from)} → ${esc(l.to)}</span>`:`<span class="mu">${esc(l.to||'')}</span>`}</span><span class="mu">${fdt(l.t)}</span></div>`).join('')||'<p class="mu">Sem atividade.</p>'}</div>
+<div class="row"><button class="btn ac" onclick="go('shop')">${ic('shop',16)} Loja</button><button class="btn" onclick="go('req')">${ic('flag',16)} Pedir promoção ${d.mine?.requests?`(${d.mine.requests} pendente)`:''}</button><button class="btn" onclick="go('hier')">${ic('hier',16)} Hierarquia</button></div>`},
+
+async info(){const m=await api('me');if(m.admin&&!m.user)return `<div class="card"><p class="mu">Você está como administrador sem conta Roblox vinculada.</p><button class="btn ac" onclick="go('verify')">Verificar minha conta</button></div>`;
+const u=m.user;return `<div class="hero">${u.avatar?`<img class="av lg" src="${esc(u.avatar)}" alt="">`:''}<div><h2>${esc(u.display)}</h2><div class="mu">@${esc(u.name)} • ID ${u.id}<br>Conta criada em ${fd(u.created)} • verificado em ${fd(u.since)}</div></div></div>
+<div class="stats"><div class="stat"><b>${m.groups.length}</b>Grupos</div><div class="stat"><b>${m.medals.length}</b>Medalhas</div><div class="stat"><b>${m.orders.length}</b>Pedidos</div><div class="stat"><b>${m.requests.length}</b>Solicitações</div></div>
+<div class="card"><h3>${ic('medal')} Condecorações</h3>${m.medals.map(x=>`<span class="tag" title="${esc(x.reason)}">${esc(x.emoji)} ${esc(x.name)}</span>`).join('')||'<p class="mu">Nenhuma condecoração ainda.</p>'}</div>
+<h3>Meus grupos</h3><div class="grid">${m.groups.sort((a,b)=>b.configured-a.configured).map(g=>`<div class="card hv"><b>${esc(g.name)}</b> ${g.configured?'<span class="tag b-ok">Exército</span>':''}<div>${esc(g.role)} <span class="mu">• rank ${g.rank}</span></div><div class="mu">${g.members??'?'} membros</div>${g.configured&&g.total?seg(g.idx+1,g.total)+`<div class="mu">Posição ${g.idx+1}/${g.total}</div>`:''}</div>`).join('')}</div>
+<div class="card"><h3>Linha do tempo</h3>${m.timeline.map(l=>`<div class="li"><span>${T[l.type]||l.type} <span class="mu">${esc(l.gname||'')} ${l.from?esc(l.from)+' → ':''}${esc(l.to||'')}</span><div class="mu">${esc(l.reason||'')}</div></span><span class="mu">${fdt(l.t)}</span></div>`).join('')||'<p class="mu">Sem eventos.</p>'}</div>
+<div class="card"><h3>Meus pedidos</h3>${m.orders.map(o=>`<div class="li"><span>#${o.id} ${esc(o.roleName)} • ${brl(o.price)} ${o.coupon?`<span class="tag">${esc(o.coupon)}</span>`:''}<div class="mu">${esc(o.gname)} • ${fdt(o.t)} ${o.err?`<span class="err">${esc(o.err)}</span>`:''}</div></span>${bd(o.status)}</div>`).join('')||'<p class="mu">Sem pedidos.</p>'}</div>`},
+
+async shop(){const d=await api('shop');S.shopData=d.shop;
+const note=!d.open?'<div class="card err">Loja fechada no momento.</div>':d.userBlocked?`<div class="card err">Compras bloqueadas para sua conta${d.userBlocked.reason?': '+esc(d.userBlocked.reason):''}.</div>`:'';
+return note+(d.shop.map(g=>`<div id="g${g.gid}"><h3 class="row" style="margin-top:18px"><img class="gimg" src="${esc(g.image)}" alt="">${esc(g.name)} ${g.closed?'<span class="tag b-bad">Compras bloqueadas</span>':''}</h3><div class="grid">${g.roles.map(r=>{const mine=d.myRanks[g.gid],have=mine!=null&&mine>=r.rank,off=!d.open||d.userBlocked||g.closed||r.blocked||have||!S.site.me;
+return `<div class="card hv"><b>${esc(r.name)}</b>${r.desc?`<div class="mu">${esc(r.desc)}</div>`:''}<div class="price">${brl(r.price)}</div><span class="tag">${r.auto?'⚡ Entrega automática':'Entrega manual'}</span>${r.min>0?`<span class="tag">Rank mín. ${r.min}</span>`:''}${r.blocked?`<div class="err mu">Bloqueado${r.reason?': '+esc(r.reason):''}</div>`:''}${have?'<div class="ok mu">Você já tem este cargo ou superior</div>':mine==null?'<div class="mu">Entre no grupo para comprar</div>':''}<div class="row"><button class="btn ac" ${off||mine==null?'disabled':''} onclick="buy('${g.gid}',${r.id})">Comprar</button></div></div>`}).join('')}</div></div>`).join('')||'<div class="card mu">Nenhum cargo à venda no momento.</div>')},
+
+async req(){const m=await api('me');if(!m.user)return '<div class="card mu">Vincule sua conta Roblox para solicitar promoções.</div>';
+const gs=m.groups.filter(g=>g.configured);
+return `<div class="card"><h3>${ic('flag')} Solicitar promoção</h3><p class="mu">Escolha o grupo e explique por que merece subir. Um administrador vai analisar. Limite: 1 pedido a cada 24h por grupo.</p></div><div class="grid">${gs.map(g=>`<div class="card hv"><b>${esc(g.name)}</b><div class="mu">${esc(g.role)}</div>${seg(g.idx+1,g.total)}<div class="row"><button class="btn ac" onclick="reqModal('${g.id}')">Solicitar</button></div></div>`).join('')||'<div class="card mu">Você não está em nenhum grupo do exército.</div>'}</div>
+<div class="card"><h3>Minhas solicitações</h3>${m.requests.map(r=>`<div class="li"><span><b>${esc(r.gname)}</b> • ${esc(r.from)} → ${esc(r.to)}<div class="mu">${esc(r.reason)}${r.note?' • Resposta: '+esc(r.note):''}</div></span>${bd(r.status)}</div>`).join('')||'<p class="mu">Nenhuma solicitação.</p>'}</div>`},
+
+async hier(){const rl=await api('hier/'+S.gid),max=Math.max(1,...rl.map(r=>r.memberCount));
+return chips()+`<div class="card"><input id="hf" style="width:100%" placeholder="Filtrar cargo..." oninput="hfilter()"><div id="hl">${rl.map(r=>`<div class="li hl" data-n="${esc(r.name.toLowerCase())}" style="display:block"><div class="row sp"><span><b>${esc(r.name)}</b> <span class="mu">rank ${r.rank} • ${r.memberCount} membro(s)</span></span><button class="btn sm" onclick="members(${r.id})">Ver membros</button></div><div class="seg"><i class="f" style="flex:${r.memberCount/max};max-width:100%"></i><i style="flex:${1-r.memberCount/max+.001}"></i></div><div id="r${r.id}"></div></div>`).join('')}</div></div>`},
+
+async cgex(){const L=await api(`logs?gid=${S.gid}&type=${S.lt}&q=${encodeURIComponent(S.lq)}`),ty=Object.keys(T).filter(k=>adm()||k!='config');
+return chips()+`<div class="card"><div class="chips" style="margin:0 0 8px"><div class="chip ${!S.lt?'on':''}" onclick="S.lt='';render()">Todos</div>${ty.map(k=>`<div class="chip ${S.lt==k?'on':''}" onclick="S.lt='${k}';render()">${T[k]}</div>`).join('')}</div><div class="row"><input id="lq" placeholder="Buscar jogador, ID ou motivo" value="${esc(S.lq)}" onkeydown="if(event.key=='Enter'){S.lq=this.value;render()}"><button class="btn" onclick="S.lq=$('#lq').value;render()">Buscar</button>${adm()?'<a class="btn" href="/api/admin/export.csv">Exportar CSV</a>':''}</div></div>`+(L.map(l=>`<div class="card"><div class="row sp"><b>${T[l.type]||l.type}${l.uname?' • '+esc(l.uname):''}</b><span class="mu">${fdt(l.t)}</span></div>${l.from?`<div>${esc(l.from)} → <b>${esc(l.to)}</b></div>`:l.to?`<div><b>${esc(l.to)}</b></div>`:''}${l.reason?`<div class="mu">${l.type=='config'?'':'Motivo: '}${esc(l.reason)}</div>`:''}<div class="mu">Por ${esc(l.by)}${l.uid?' • ID '+l.uid:''}</div></div>`).join('')||'<p class="mu">Nenhum registro.</p>')},
+
+async cde(){return `<div class="grid">${S.site.groups.map(g=>`<div class="card hv"><img class="dimg" src="${esc(g.image)}" alt="" onerror="this.style.display='none'"><h3>${esc(g.name)}</h3>${g.desc?`<p class="mu">${esc(g.desc.slice(0,160))}</p>`:''}${g.commander?`<div>Comandante: <b>${esc(g.commander)}</b></div>`:''}<div class="mu">${g.members??'?'} membro(s) • ID ${g.id}</div><div class="row"><button class="btn" onclick="S.gid='${g.id}';go('hier')">Hierarquia</button><button class="btn ac" onclick="S.focus='g${g.id}';go('shop')">Cargos e preços</button></div></div>`).join('')}</div>`},
+
+async deliver(){return `<div class="card"><h3>${ic('deliver')} Buscar player por ID</h3><div class="row"><input id="q" inputmode="numeric" placeholder="ID do Roblox" onkeydown="if(event.key=='Enter')search()"><button class="btn ac" onclick="search()">Buscar</button></div></div><div id="res"></div>`},
+
+async admin(){const subs=[['cargos','Cargos'],['cupons','Cupons'],['avisos','Comunicados'],['solic','Solicitações'],['pedidos','Pedidos'],['fila','Fila'],['bloq','Bloqueios'],['pag','Pagamentos'],['sis','Sistema']];
+return `<div class="chips">${subs.map(([k,l])=>`<div class="chip ${S.sub==k?'on':''}" onclick="S.sub='${k}';render()">${l}</div>`).join('')}</div>`+await A[S.sub]()}
+};
+const A={
+async cargos(){const [c,rl]=await Promise.all([api('admin/cfg'),api('admin/roles/'+S.gid)]);
+return `<div class="card"><h3>Loja e bloqueios por grupo</h3><label class="chk"><input type="checkbox" ${c.open?'checked':''} onchange="storeOpen(this.checked)"> Loja aberta (geral)</label><div class="mu" style="margin:8px 0 4px">Permitir compras por grupo:</div>${S.site.groups.map(g=>`<label class="chk" style="margin:4px 0"><input type="checkbox" ${c.groups[g.id]?.open===false?'':'checked'} onchange="storeOpen(this.checked,'${g.id}')"> ${esc(g.name)}</label>`).join('')}</div>
+<div class="card"><h3>Cargos • ${esc(gname(S.gid))}</h3><p class="mu">Troque o grupo no seletor do topo. “À venda” libera a compra; “Bloquear” impede mesmo à venda; “Rank mín.” exige esse rank no grupo.</p>${rl.map(r=>`<div class="li" data-r="${r.id}" style="display:block"><b>${esc(r.name)}</b> <span class="mu">rank ${r.rank} • ${r.members} membros</span><div class="row"><label class="chk"><input type="checkbox" class="s" ${r.sale?'checked':''} onchange="saveRole(this)"> À venda</label><input class="p" type="number" min="0" step="0.01" style="width:100px" value="${r.price}" onchange="saveRole(this)" title="Preço em R$"><label class="chk"><input type="checkbox" class="a" ${r.auto?'checked':''} onchange="saveRole(this)"> Auto</label><label class="chk"><input type="checkbox" class="b" ${r.blocked?'checked':''} onchange="saveRole(this)"> Bloquear</label><input class="m" type="number" min="0" max="255" style="width:90px" value="${r.min}" onchange="saveRole(this)" title="Rank mínimo"></div><div class="row"><input class="rs" placeholder="Motivo do bloqueio" value="${esc(r.reason)}" onchange="saveRole(this)"><input class="d" style="flex:1" placeholder="Descrição" value="${esc(r.desc)}" onchange="saveRole(this)"></div></div>`).join('')}</div>`},
+async cupons(){const cp=await api('admin/coupons');
+return `<div class="card"><h3>Novo cupom</h3><div class="row"><input id="cc" placeholder="CÓDIGO" style="width:130px"><input id="cp" type="number" min="1" max="100" placeholder="% off" style="width:90px"><input id="cm" type="number" min="0" placeholder="Usos (0=∞)" style="width:120px"><input id="ce" type="date"><select id="cg"><option value="">Todos os grupos</option>${S.site.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select><button class="btn ac" onclick="saveCoupon()">Criar</button></div><p class="mu">100% de desconto entrega o cargo sem pagamento.</p></div><div class="card"><h3>Cupons</h3>${cp.map(c=>`<div class="li"><span><b>${esc(c.code)}</b> ${c.pct}% • ${c.used}/${c.max||'∞'} usos${c.exp?' • até '+fd(c.exp):''}${c.gid?' • '+esc(gname(c.gid)):''}</span><span><button class="btn sm" onclick="toggleCoupon('${esc(c.code)}',${c.on?0:1},${c.pct},${c.max})">${c.on?'Desativar':'Ativar'}</button> <button class="btn sm red" onclick="delCoupon('${esc(c.code)}')">Excluir</button></span></div>`).join('')||'<p class="mu">Nenhum cupom.</p>'}</div>`},
+async avisos(){const d=await api('home');
+return `<div class="card"><h3>Novo comunicado</h3><label>Título<input id="nt" maxlength="80"></label><label>Texto<textarea id="nx" rows="3" maxlength="600"></textarea></label><button class="btn ac" onclick="addNotice()">Publicar</button></div><div class="card"><h3>Publicados</h3>${d.notices.map(n=>`<div class="li"><span><b>${esc(n.title)}</b><div class="mu">${esc(n.text)}</div></span><button class="btn sm red" onclick="delNotice('${n.id}')">Excluir</button></div>`).join('')||'<p class="mu">Nenhum.</p>'}</div>`},
+async solic(){const r=await api('admin/requests');
+return `<div class="card"><h3>Solicitações de promoção</h3>${r.map(x=>`<div class="li"><span><b>${esc(x.uname)}</b> <span class="mu">ID ${x.uid} • ${esc(x.gname)}</span><div>${esc(x.from)} → <b>${esc(x.to)}</b></div><div class="mu">${esc(x.reason)}${x.note?' • '+esc(x.note):''} • ${fdt(x.t)}</div></span><span>${bd(x.status)}${x.status=='pendente'?`<button class="btn sm ac" onclick="reqAct('${x.id}','aprovar')">Aprovar</button><button class="btn sm red" onclick="reqNo('${x.id}')">Recusar</button>`:''}</span></div>`).join('')||'<p class="mu">Nenhuma solicitação.</p>'}</div>`},
+async pedidos(){const o=await api('admin/orders');
+return `<div class="card"><h3>Pedidos</h3>${o.map(x=>`<div class="li"><span>#${x.id} <b>${esc(x.uname)}</b> • ${esc(x.roleName)} • ${brl(x.price)} • ${x.method}${x.coupon?' • '+esc(x.coupon):''}<div class="mu">${esc(x.gname)} • ${fdt(x.t)} ${x.err?`<span class="err">${esc(x.err)}</span>`:''}</div></span><span>${bd(x.status)}${['entregue','cancelado','fila'].includes(x.status)?'':`<button class="btn sm ac" onclick="ordAct('${x.id}','entregar')">Entregar</button><button class="btn sm red" onclick="ordAct('${x.id}','cancelar')">Cancelar</button>`}</span></div>`).join('')||'<p class="mu">Sem pedidos.</p>'}</div>`},
+async fila(){const [q,i]=await Promise.all([api('admin/queue'),api('admin/info')]);
+return `<div class="card"><h3>Fila de aplicação</h3><p class="mu">${i.can?'Aplicação automática ativa (ROBLOX_API_KEY).':'Aplique o cargo no grupo do Roblox e marque como aplicado.'}</p>${q.map(x=>`<div class="li"><span><b>${esc(x.uname)}</b> <span class="mu">ID ${x.uid}</span> → <b>${esc(x.roleName)}</b><div class="mu">${esc(x.gname)} • ${esc(x.reason)}</div></span><button class="btn sm ac" onclick="qDone('${x.id}')">Marcar aplicado</button></div>`).join('')||'<p class="mu">Fila vazia.</p>'}</div>`},
+async bloq(){const c=await api('admin/cfg'),b=Object.entries(c.blocked);
+return `<div class="card"><h3>Bloquear compras por ID</h3><div class="row"><input id="bu" inputmode="numeric" placeholder="ID Roblox"><input id="br" placeholder="Motivo" style="flex:1"><button class="btn red" onclick="block()">Bloquear</button></div>${b.map(([id,x])=>`<div class="li"><span>${esc(x.name||'')} <span class="mu">ID ${id} • ${esc(x.reason)}</span></span><button class="btn sm" onclick="unblock(${id})">Remover</button></div>`).join('')||'<p class="mu">Ninguém bloqueado.</p>'}</div>`},
+async pag(){const c=await api('admin/cfg');
+return `<div class="card"><h3>Pagamentos</h3><label class="chk"><input type="checkbox" id="pm" ${c.pay.mp?'checked':''}> Mercado Pago (Pix/cartão, automático) ${c.mpToken?'':'<span class="err">— MP_ACCESS_TOKEN não configurado</span>'}</label><label class="chk" style="margin-top:8px"><input type="checkbox" id="mo" ${c.pay.manual.on?'checked':''}> Pix manual (admin confirma)</label><label>Chave Pix<input id="mk" value="${esc(c.pay.manual.key)}"></label><label>Instruções<textarea id="mi" rows="2">${esc(c.pay.manual.info)}</textarea></label><button class="btn ac" onclick="savePay()">Salvar</button></div>`},
+async sis(){const i=await api('admin/info'),y=v=>v?'<span class="ok">ok</span>':'<span class="err">não</span>';
+return `<div class="card"><h3>Sistema</h3><div class="mu">Admins: ${i.admins.map(esc).join(', ')}<br>Grupo principal: ${esc(i.main)} • Divisões: ${i.divisions}<br>Banco PostgreSQL: ${y(i.pg)} • Volume: ${y(i.volume)} • Mercado Pago: ${y(i.mp)} • Discord webhook: ${y(i.discord)} • Aplicação automática: ${y(i.can)}<br>Contas verificadas: ${i.counts.verified} • Registros: ${i.counts.logs} • Pedidos: ${i.counts.orders}</div><div class="row"><a class="btn" href="/api/admin/backup.json">Baixar backup</a><a class="btn" href="/api/admin/export.csv">Exportar CGEX (CSV)</a></div><p class="mu">Admins e divisões mudam nas variáveis da Railway (ADMIN_EMAILS, DIVISIONS).</p></div>`}
+};
+
+const start=run(async()=>{await api('verify/start','POST',{id:$('#vu').value});render()});
+const check=run(async()=>{await api('verify/check','POST');S.site=await api('site');msg('Conta verificada! Abas liberadas.');S.tab='home';chrome();render()});
+const unlink=run(async()=>{await api('verify/unlink','POST');S.site=await api('site');S.tab='verify';chrome();render()});
+const buy=(gid,rid)=>{const p=S.site.pay,r=S.shopData.find(g=>g.gid==gid).roles.find(x=>x.id==rid),name=r.name,price=r.price;
+modal(`<h3>${esc(name)}</h3><div class="price" id="bp">${brl(price)}</div><label>Cupom (opcional)<span class="row" style="margin:0"><input id="bc" style="flex:1;text-transform:uppercase" placeholder="CÓDIGO"><button class="btn sm" onclick="applyCp('${gid}',${rid})">Aplicar</button></span></label><label id="bml">Pagamento<select id="bm">${p.mp?'<option value="mp">Mercado Pago (Pix/cartão)</option>':''}${p.manual?'<option value="manual">Pix manual</option>':''}</select></label><div class="row"><button class="btn ac" onclick="okBuy('${gid}',${rid})">Continuar</button><button class="btn" onclick="mx()">Cancelar</button></div>${!p.mp&&!p.manual?'<p class="mu err">Sem método de pagamento ativo (só cupom 100%).</p>':''}`)};
+const applyCp=run(async(gid,rid)=>{const r=await api('coupon','POST',{gid,roleId:rid,code:$('#bc').value});$('#bp').textContent=brl(r.price);$('#bml').style.display=r.price<=0?'none':'';msg(`Cupom aplicado: ${r.pct}% off`)});
+const okBuy=run(async(gid,rid)=>{const r=await api('order','POST',{gid,roleId:rid,method:$('#bm')?.value,coupon:$('#bc').value});
+if(r.url)return location.href=r.url;
+if(r.done){mx();msg(r.status=='pago'?'Pedido registrado (cupom)':'Concluído');return go('info')}
+modal(`<h3>Pix manual • pedido #${r.orderId}</h3><p>Chave: <b>${esc(r.manual.key)}</b></p><p class="mu">${esc(r.manual.info)}</p><p class="mu">Após o pagamento, um administrador confirma e entrega o cargo.</p><button class="btn" onclick="mx();render()">Fechar</button>`)});
+const reqModal=gid=>modal(`<h3>Solicitar promoção • ${esc(gname(gid))}</h3><label>Por que você merece? (mín. 10 caracteres)<textarea id="rr" rows="4" maxlength="500"></textarea></label><div class="row"><button class="btn ac" onclick="okReq('${gid}')">Enviar</button><button class="btn" onclick="mx()">Cancelar</button></div>`);
+const okReq=run(async gid=>{await api('requests','POST',{gid,reason:$('#rr').value});mx();msg('Solicitação enviada');render()});
+const hfilter=()=>{const q=$('#hf').value.toLowerCase();document.querySelectorAll('.hl').forEach(e=>e.style.display=e.dataset.n.includes(q)?'':'none')};
+const members=run(async id=>{const el=$('#r'+id);if(el.innerHTML){el.innerHTML='';return}const u=await api(`hier/${S.gid}/${id}`);el.innerHTML='<div style="margin-top:8px">'+(u.map(x=>`<span class="tag">${esc(x.name)}</span>`).join('')||'<span class="mu">Ninguém neste cargo</span>')+'</div>'});
+const search=run(async()=>{const id=$('#q').value.trim();if(id)await player(id)});
+const player=run(async id=>{const p=await api('admin/player/'+id);
+$('#res').innerHTML=`<div class="hero">${p.avatar?`<img class="av lg" src="${esc(p.avatar)}" alt="">`:''}<div><h2>${esc(p.display)}</h2><div class="mu">@${esc(p.name)} • ID ${p.id}<br>Conta criada em ${fd(p.created)}${p.banned?' • <span class="err">BANIDO</span>':''}</div>${p.blocked?`<div class="err mu">Compras bloqueadas: ${esc(p.blocked.reason)}</div>`:''}</div></div>
+<div class="card"><h3>${ic('medal')} Condecorações</h3>${p.medals.map(m=>`<span class="tag" title="${esc(m.reason)}">${esc(m.emoji)} ${esc(m.name)} <a href="#" onclick="delMedal(${p.id},'${m.id}');return false" class="err">✕</a></span>`).join('')||'<span class="mu">Nenhuma.</span>'}<div class="row"><button class="btn sm ac" onclick="medalModal(${p.id})">+ Condecorar</button></div></div>
+<div class="grid">${p.groups.map(g=>`<div class="card"><b>${esc(g.name)}</b><div>${g.role?esc(g.role):'<span class="mu">Não é membro</span>'}</div>${g.role?`<div class="row"><button class="btn sm ac" onclick="rankModal(${p.id},'${g.id}',1)">▲ Promover</button><button class="btn sm red" onclick="rankModal(${p.id},'${g.id}',-1)">▼ Rebaixar</button></div>`:''}</div>`).join('')}</div>
+<div class="card"><h3>Histórico</h3>${p.history.map(l=>`<div class="li"><span>${T[l.type]||l.type} <span class="mu">${esc(l.gname||'')} ${l.from?esc(l.from)+' → ':''}${esc(l.to||'')}</span><div class="mu">${esc(l.reason||'')}</div></span><span class="mu">${fdt(l.t)}</span></div>`).join('')||'<p class="mu">Sem histórico.</p>'}</div>${p.others.length?`<div class="card"><h3>Outros grupos</h3>${p.others.map(o=>`<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>`:''}`});
+const rankModal=(uid,gid,d)=>modal(`<h3>${d>0?'Promover':'Rebaixar'} • ${esc(gname(gid))}</h3><label>Motivo (obrigatório)<input id="rs" placeholder="Descreva o motivo"></label><div class="row"><button class="btn ac" onclick="okRank(${uid},'${gid}',${d})">Confirmar</button><button class="btn" onclick="mx()">Cancelar</button></div>`);
+const okRank=run(async(uid,gid,d)=>{const r=await api('admin/rank','POST',{uid,gid,dir:d,reason:$('#rs').value});mx();msg(`${r.from} → ${r.to} ${r.applied?'(aplicado no Roblox)':'(na Fila de aplicação)'}`);player(uid)});
+const medalModal=uid=>modal(`<h3>Condecorar</h3><label>Nome<input id="mn" maxlength="50" placeholder="Ex.: Medalha de Mérito"></label><label>Emoji<input id="me" maxlength="4" value="🏅"></label><label>Motivo<input id="mr" maxlength="200"></label><div class="row"><button class="btn ac" onclick="okMedal(${uid})">Conceder</button><button class="btn" onclick="mx()">Cancelar</button></div>`);
+const okMedal=run(async uid=>{await api('admin/medal','POST',{uid,name:$('#mn').value,emoji:$('#me').value,reason:$('#mr').value});mx();msg('Condecoração concedida');player(uid)});
+const delMedal=run(async(uid,id)=>{await api(`admin/medal/${uid}/${id}`,'DELETE');player(uid)});
+const saveRole=run(async el=>{const r=el.closest('[data-r]'),q=c=>r.querySelector(c);await api('admin/role','PUT',{gid:S.gid,roleId:+r.dataset.r,sale:q('.s').checked,price:q('.p').value,auto:q('.a').checked,blocked:q('.b').checked,min:q('.m').value,reason:q('.rs').value,desc:q('.d').value});msg('Salvo')});
+const storeOpen=run(async(open,gid)=>{await api('admin/store','PUT',{open,gid});msg('Salvo')});
+const saveCoupon=run(async()=>{await api('admin/coupon','PUT',{code:$('#cc').value,pct:$('#cp').value,max:$('#cm').value,exp:$('#ce').value,gid:$('#cg').value});msg('Cupom salvo');render()});
+const toggleCoupon=run(async(code,on,pct,max)=>{await api('admin/coupon','PUT',{code,pct,max,on:!!on});render()});
+const delCoupon=run(async code=>{await api('admin/coupon','PUT',{code,remove:true});render()});
+const addNotice=run(async()=>{await api('admin/notice','POST',{title:$('#nt').value,text:$('#nx').value});msg('Publicado');render()});
+const delNotice=run(async id=>{await api('admin/notice/'+id,'DELETE');render()});
+const reqAct=run(async(id,action,note)=>{const r=await api('admin/request/'+id,'POST',{action,note});msg('Solicitação '+r.status);mx();render()});
+const reqNo=id=>modal(`<h3>Recusar solicitação</h3><label>Motivo<input id="rn"></label><div class="row"><button class="btn red" onclick="reqAct('${id}','recusar',$('#rn').value)">Recusar</button><button class="btn" onclick="mx()">Cancelar</button></div>`);
+const ordAct=run(async(id,a)=>{await api('admin/order/'+id,'POST',{action:a});msg('Pedido atualizado');render()});
+const qDone=run(async id=>{await api('admin/queue/'+id,'POST');msg('Marcado como aplicado');render()});
+const block=run(async()=>{await api('admin/blocked','PUT',{id:$('#bu').value,reason:$('#br').value});render()});
+const unblock=run(async id=>{await api('admin/blocked','PUT',{id,remove:true});render()});
+const savePay=run(async()=>{await api('admin/pay','PUT',{mp:$('#pm').checked,manual:{on:$('#mo').checked,key:$('#mk').value,info:$('#mi').value}});S.site=await api('site');msg('Pagamentos salvos')});
+boot().catch(e=>{$('#c').innerHTML=`<div class="card err">${esc(e.message)}</div>`});
+</script>
+</body>
+</html>
